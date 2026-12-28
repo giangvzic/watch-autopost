@@ -2,6 +2,10 @@
 audience: "Người Việt yêu thích đồng hồ cao cấp, từ người mới tìm hiểu đến người sưu tầm"
 voice: "Am hiểu, gần gũi, không khoa trương, không kêu gọi mua hàng"
 
+# Kênh bạn tự đăng tay: bot gửi sẵn chữ để chép, không gửi qua Buffer.
+# Facebook cá nhân không cho tự động đăng. Khi có Facebook Page: nối vào Buffer rồi đổi thành []
+manual: [facebook]
+
 gemini_model: gemini-3.5-flash-lite
 photos_per_post: 4      # số ảnh tối đa mỗi bài
 make_video: true        # TikTok: ghép ảnh thật thành video dọc khi có từ 3 ảnh phù hợp

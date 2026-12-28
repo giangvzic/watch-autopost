@@ -183,3 +183,18 @@ def test_cc_by_without_author_rejected():
     p = page()
     del p["imageinfo"][0]["extmetadata"]["Artist"]
     assert M.parse_commons({"query": {"pages": [p]}}) == []
+
+
+def test_manual_channel_sends_text_and_skips_buffer(world, tmp_path):
+    with open(tmp_path / "config.yaml", "a") as f:
+        f.write("manual: [facebook]\n")
+    main.prepare()
+    draft_id, = main.load_state()["drafts"]
+    world.sent.clear()
+    press(world, draft_id)
+    main.publish()
+    main.publish()
+    assert [s for s, _ in world.created] == ["threads", "tiktok"]
+    text = main.load_state()["drafts"][draft_id]["texts"]["facebook"]
+    assert [k["json"]["text"] for _, k in world.sent].count(text) == 1
+    assert "LỖI" not in str(world.sent)

@@ -169,6 +169,7 @@ def publish():
     approved = {k: d for k, d in state["drafts"].items() if d["status"] == "approved"}
     if not approved:
         return
+    manual = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8")).get("manual") or []
     base = env("MEDIA_BASE_URL").rstrip("/")
     buf = S.Buffer(env("BUFFER_API_KEY"))
     channels = buf.channels()
@@ -179,6 +180,12 @@ def publish():
             continue
         for s in d["texts"]:
             if s in d["posted"]:
+                continue
+            if s in manual:
+                tg.text(f"Bài {draft_id} cho {s}: chép tin nhắn ngay dưới đây, dùng ảnh đã gửi ở trên.")
+                tg.text(d["texts"][s])
+                d["posted"][s] = "chờ bạn đăng tay"
+                save_state(state)
                 continue
             if s not in channels:
                 d["posted"][s] = "LỖI: chưa nối kênh trong Buffer"
@@ -202,14 +209,18 @@ def publish():
 
 def check():
     """Kiểm tra key và kênh, không đăng gì."""
-    print("Kênh Buffer:", S.Buffer(env("BUFFER_API_KEY")).channels())
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8"))
+    channels = S.Buffer(env("BUFFER_API_KEY")).channels()
+    missing = [s for s in SERVICES if s not in channels and s not in (cfg.get("manual") or [])]
+    if missing:
+        sys.exit("Chưa nối trong Buffer: " + ", ".join(missing))
+    print("Kênh Buffer:", ", ".join(channels))
     telegram().text("watch-autopost: kết nối Telegram thành công.")
     print("Telegram: OK")
     url = env("MEDIA_BASE_URL").rstrip("/") + "/test.jpg"
     if not reachable(url):
         sys.exit(f"GitHub Pages chưa hoạt động: không mở được {url}")
     print("GitHub Pages: OK")
-    cfg = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8"))
     for b in cfg["brands"]:
         print(f"{b['name']}: {len(M.find_media(b, ROOT / 'library', []))} ảnh/video dùng được")
 
