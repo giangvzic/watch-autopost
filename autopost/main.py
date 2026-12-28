@@ -205,6 +205,10 @@ def check():
     print("Kênh Buffer:", S.Buffer(env("BUFFER_API_KEY")).channels())
     telegram().text("watch-autopost: kết nối Telegram thành công.")
     print("Telegram: OK")
+    url = env("MEDIA_BASE_URL").rstrip("/") + "/test.jpg"
+    if not reachable(url):
+        sys.exit(f"GitHub Pages chưa hoạt động: không mở được {url}")
+    print("GitHub Pages: OK")
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8"))
     for b in cfg["brands"]:
         print(f"{b['name']}: {len(M.find_media(b, ROOT / 'library', []))} ảnh/video dùng được")
