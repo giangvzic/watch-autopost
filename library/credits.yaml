@@ -1,0 +1,8 @@
+# Khai báo từng ảnh/video bạn tự thêm. File không có tên ở đây sẽ KHÔNG được đăng.
+# permission: own (tự chụp/quay) | written (đã xin phép bằng văn bản) | press (press kit cho phép đăng mạng xã hội)
+# Ví dụ:
+# daniel-roth/tourbillon-01.jpg:
+#   description: "Daniel Roth Tourbillon Souscription, mặt trước"
+#   credit: "Ảnh: Nguyễn Văn A"
+#   permission: own
+{}

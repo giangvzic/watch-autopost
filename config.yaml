@@ -1,0 +1,53 @@
+# Người đọc và giọng văn: sửa tự do, AI đọc phần này mỗi lần viết bài
+audience: "Người Việt yêu thích đồng hồ cao cấp, từ người mới tìm hiểu đến người sưu tầm"
+voice: "Am hiểu, gần gũi, không khoa trương, không kêu gọi mua hàng"
+
+gemini_model: gemini-3.5-flash-lite
+photos_per_post: 4      # số ảnh tối đa mỗi bài
+make_video: true        # TikTok: ghép ảnh thật thành video dọc khi có từ 3 ảnh phù hợp
+seconds_per_photo: 3
+
+# commons: tên danh mục (Category) trên Wikimedia Commons.
+# Mỗi lần chạy lấy thương hiệu kế tiếp. "general" là bài về đồng hồ nói chung.
+brands:
+  - id: grand-seiko
+    name: Grand Seiko
+    keywords: ["grand seiko"]
+    commons: ["Grand Seiko", "Grand Seiko Hi-Beat"]
+  - id: breitling
+    name: Breitling
+    keywords: ["breitling"]
+    commons: ["Breitling Navitimer", "Breitling Navitimer Cosmonaute", "Breitling Avenger", "Breitling Emergency", "Breitling Aerospace", "Breitling Montbrillant series"]
+  - id: general
+    name: Đồng hồ nói chung
+    keywords: []
+    commons: ["Mechanical watches", "Automatic watches", "Chronograph sub-dials"]
+  - id: iwc
+    name: IWC Schaffhausen
+    keywords: ["iwc"]
+    commons: ["IWC watches", "International Watch Company"]
+  - id: buben-zorweg
+    name: Buben & Zorweg
+    keywords: ["buben & zorweg", "buben&zorweg", "buben zorweg", "buben und zorweg"]
+    commons: []
+  - id: daniel-roth
+    name: Daniel Roth
+    keywords: ["daniel roth"]
+    commons: []   # danh mục "Daniel Roth" trên Wikimedia là nhạc công trùng tên, đừng dùng
+
+# Trang chính hãng để đăng dạng LINK (Facebook, Threads hiện ảnh xem trước của chính trang đó).
+# Dùng khi thương hiệu hết ảnh được phép dùng. Mỗi link dùng một lần; hãy dán thêm link sản phẩm, tin mới.
+official_links:
+  grand-seiko: []
+  breitling: []
+  iwc: []
+  buben-zorweg: []
+  daniel-roth: []
+
+# RSS chỉ dùng để lấy ý tưởng và dữ kiện, KHÔNG lấy ảnh hay chép bài
+feeds:
+  - https://monochrome-watches.com/feed/
+  - https://www.fratellowatches.com/feed/
+  - https://wornandwound.com/feed/
+  - https://www.ablogtowatch.com/feed/
+  - https://watchesbysjx.com/feed
