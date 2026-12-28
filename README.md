@@ -16,7 +16,7 @@ Bộ lọc loại các file Wikimedia được gắn nhãn AI, logo, bản vẽ.
 3. Buffer: nối Threads, TikTok (và Facebook Page nếu có, khi đó đổi `manual: []` trong `config.yaml`); đặt lịch đăng cho từng kênh; tạo API key.
 4. Telegram: tạo bot bằng @BotFather, nhắn cho bot một tin, mở `https://api.telegram.org/bot<TOKEN>/getUpdates` để lấy `chat.id`.
 5. Gemini: tạo key ở Google AI Studio, không bật thanh toán.
-6. Settings → Secrets and variables → Actions, thêm: `GEMINI_API_KEY`, `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `BUFFER_API_KEY`.
+6. Settings → Environments → `github-pages` → Environment secrets (hoặc Repository secrets), thêm: `GEMINI_API_KEY`, `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `BUFFER_API_KEY`.
 7. Actions → autopost → Run workflow → `check`. Ổn thì chạy `prepare`, bấm Duyệt trong Telegram, rồi chạy `publish`.
 8. Khi mọi thứ ổn, bật lịch tự động: Settings → Secrets and variables → Actions → tab **Variables**, thêm `AUTOPOST_ENABLED` = `true`. Xoá biến này để tạm dừng.
 
